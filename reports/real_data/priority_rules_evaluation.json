@@ -1,0 +1,118 @@
+{
+  "labelled_note": "urgency labels: AI annotator, set before rules v3 were written; the same replicas were then used to refine v3 (development view, optimistic for v3)",
+  "labelled": {
+    "n": 900,
+    "gold_high_or_critical": 19,
+    "gold_counts": {
+      "low": 8,
+      "normal": 873,
+      "high": 19
+    },
+    "v1": {
+      "predicted_high_or_critical": 29,
+      "true_positive": 15,
+      "precision": 0.517,
+      "recall": 0.789,
+      "false_positive": 14,
+      "false_negative": 4
+    },
+    "v2": {
+      "predicted_high_or_critical": 29,
+      "true_positive": 15,
+      "precision": 0.517,
+      "recall": 0.789,
+      "false_positive": 14,
+      "false_negative": 4
+    },
+    "v3": {
+      "predicted_high_or_critical": 22,
+      "true_positive": 17,
+      "precision": 0.773,
+      "recall": 0.895,
+      "false_positive": 5,
+      "false_negative": 2
+    }
+  },
+  "corpus": {
+    "n_replicas": 63490,
+    "v1": {
+      "levels": {
+        "MEDIUM": 60965,
+        "HIGH": 2505,
+        "LOW": 20
+      },
+      "manager_required": 0,
+      "rule_hits": {}
+    },
+    "v2": {
+      "levels": {
+        "MEDIUM": 60890,
+        "HIGH": 2562,
+        "CRITICAL": 17,
+        "LOW": 21
+      },
+      "manager_required": 723,
+      "rule_hits": {
+        "urg_today": 1331,
+        "urg_tomorrow": 1113,
+        "mgr_tender": 494,
+        "urg_urgent": 269,
+        "oos_cooperation": 140,
+        "mgr_return": 99,
+        "mgr_contact_request": 87,
+        "oos_advertising": 53,
+        "urg_asap": 29,
+        "mgr_claim": 27,
+        "urg_end_of_week": 19,
+        "oos_job": 19,
+        "low_next_year": 13,
+        "crit_accident": 11,
+        "low_not_urgent": 7,
+        "crit_critical_word": 4,
+        "urg_within_week": 3,
+        "oos_unclear_need": 3,
+        "low_researching": 2,
+        "urg_immediately": 1,
+        "crit_downtime": 1,
+        "crit_line_stopped": 1,
+        "low_terms_unknown": 1
+      }
+    },
+    "v3": {
+      "levels": {
+        "MEDIUM": 62789,
+        "HIGH": 650,
+        "LOW": 50,
+        "CRITICAL": 1
+      },
+      "manager_required": 724,
+      "rule_hits": {
+        "mgr_tender": 494,
+        "urg_urgent": 269,
+        "urg_today_request": 179,
+        "oos_cooperation": 140,
+        "urg_today_need": 113,
+        "mgr_return": 99,
+        "mgr_contact_request": 87,
+        "oos_advertising": 53,
+        "low_next_year": 42,
+        "urg_by_tomorrow": 35,
+        "urg_asap": 29,
+        "mgr_claim": 27,
+        "urg_waiting_escalation": 25,
+        "urg_end_of_week": 19,
+        "oos_job": 19,
+        "fail_noun_verb": 13,
+        "low_not_urgent": 7,
+        "fail_verb_noun": 4,
+        "urg_within_week": 3,
+        "oos_unclear_need": 3,
+        "low_researching": 2,
+        "fail_problem_with": 2,
+        "urg_immediately": 1,
+        "crit_downtime": 1,
+        "low_terms_unknown": 1
+      }
+    }
+  }
+}

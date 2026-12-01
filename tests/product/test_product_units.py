@@ -23,7 +23,7 @@ def test_default_config_loads():
     cfg = load_config(env={})
     assert cfg.gate.auto_enabled is False
     assert cfg.history.store_masked_text is False and cfg.history.allow_raw_text is False
-    assert cfg.rules.version == "v2"
+    assert cfg.rules.version == "v3"
 
 
 def test_env_overrides(tmp_path):

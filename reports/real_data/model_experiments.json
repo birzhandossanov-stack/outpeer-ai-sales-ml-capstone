@@ -1,0 +1,121 @@
+{
+  "protocol": "repeated stratified 5-fold CV x5 seeds on the real training sample; test set not used",
+  "n_train": 700,
+  "label_counts": {
+    "other": 482,
+    "price_request": 102,
+    "delivery_request": 73,
+    "technical_question": 37,
+    "service_request": 6
+  },
+  "selection_metric": "mean dev Macro-F1 over delivery, other, price, technical",
+  "experiments": [
+    {
+      "model": "word_lr",
+      "train_data": "real_700",
+      "dev_macro_f1_4": 0.5855,
+      "dev_macro_f1_4_sd": 0.0145,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.527,
+        "other": 0.86,
+        "price_request": 0.589,
+        "service_request": 0.0,
+        "technical_question": 0.34
+      },
+      "cv_seconds": 27.1
+    },
+    {
+      "model": "char_lr",
+      "train_data": "real_700",
+      "dev_macro_f1_4": 0.6055,
+      "dev_macro_f1_4_sd": 0.0167,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.597,
+        "other": 0.864,
+        "price_request": 0.634,
+        "service_request": 0.0,
+        "technical_question": 0.412
+      },
+      "cv_seconds": 45.1
+    },
+    {
+      "model": "word_char_lr",
+      "train_data": "real_700",
+      "dev_macro_f1_4": 0.6295,
+      "dev_macro_f1_4_sd": 0.0202,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.586,
+        "other": 0.879,
+        "price_request": 0.657,
+        "service_request": 0.0,
+        "technical_question": 0.407
+      },
+      "cv_seconds": 40.0
+    },
+    {
+      "model": "char_svm",
+      "train_data": "real_700",
+      "dev_macro_f1_4": 0.6143,
+      "dev_macro_f1_4_sd": 0.0173,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.563,
+        "other": 0.87,
+        "price_request": 0.637,
+        "service_request": 0.0,
+        "technical_question": 0.381
+      },
+      "cv_seconds": 2.4
+    },
+    {
+      "model": "word_cnb",
+      "train_data": "real_700",
+      "dev_macro_f1_4": 0.4799,
+      "dev_macro_f1_4_sd": 0.0058,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.345,
+        "other": 0.753,
+        "price_request": 0.502,
+        "service_request": 0.0,
+        "technical_question": 0.317
+      },
+      "cv_seconds": 0.5
+    },
+    {
+      "model": "word_lr",
+      "train_data": "real_700+synthetic_294",
+      "dev_macro_f1_4": 0.5765,
+      "dev_macro_f1_4_sd": 0.0069,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.518,
+        "other": 0.873,
+        "price_request": 0.613,
+        "service_request": 0.0,
+        "technical_question": 0.314
+      }
+    },
+    {
+      "model": "char_lr",
+      "train_data": "real_700+synthetic_294",
+      "dev_macro_f1_4": 0.5865,
+      "dev_macro_f1_4_sd": 0.008,
+      "dev_per_class_f1_seed11": {
+        "delivery_request": 0.576,
+        "other": 0.866,
+        "price_request": 0.65,
+        "service_request": 0.0,
+        "technical_question": 0.278
+      }
+    }
+  ],
+  "selected": {
+    "model": "word_char_lr",
+    "train_data": "real_700"
+  },
+  "temporal_diagnostic": {
+    "train_years": "<=2024",
+    "n_train": 363,
+    "eval_years": "2025-2026",
+    "n_eval": 337,
+    "macro_f1_4": 0.5666
+  }
+}

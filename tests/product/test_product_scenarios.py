@@ -63,3 +63,13 @@ def test_synthetic_scenarios(service, case):
 def test_scenario_count(scenarios):
     assert len(scenarios["mandatory"]) == 3
     assert len(scenarios["synthetic"]) >= 25
+
+
+RULES_V3 = yaml.safe_load(_FIXTURE.read_text(encoding="utf-8"))["rules_v3"]
+
+
+@pytest.mark.parametrize("case", RULES_V3, ids=[c["id"] for c in RULES_V3])
+def test_rules_v3_real_data_regressions(service, case):
+    assert service.rules.version == "v3"
+    response = service.classify(ClassifyRequest(text=case["text"], channel="test"))
+    _check(response, case["text"], case["expect"])

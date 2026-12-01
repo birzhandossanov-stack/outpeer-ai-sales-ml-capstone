@@ -1,0 +1,62 @@
+# Priority rules v3 (business rules, not ML). Derived from v2 after checking v2 on real anonymised
+# TezPharm messages (reports/PRIORITY_RULES_EVALUATION.md). Changes vs v2, each with its evidence:
+#  - crit_accident: only the noun "авария" / "аварийная ситуация". v2 matched "аварийное питание/блок"
+#    (a lamp feature): 11 of 11 v2 hits in 64 616 real replicas were false positives.
+#  - crit_critical_word: only "критическая ситуация/состояние/случай" (v2: 4 of 4 hits false, e.g. "критически важна").
+#  - crit_line_stopped: "стоит" must be a whole word (v2 matched "стоить" = price).
+#  - urg_today / urg_tomorrow: the bare words fired on 2 444 replicas with ~15 % precision (6 of 40 checked);
+#    v3 needs a need/deadline word next to the date ("нужно сегодня", "до завтра").
+#  - urg_today_request / urg_waiting_escalation: same-day requests ("сегодня получится доставить?") and
+#    escalations of waiting ("2 недели прошло", "поторопите"), missed by v2 or by the stricter date rule.
+#  - new group equipment_failure (HIGH + manager): "не работает / сломался / вышел из строя" next to an
+#    equipment noun. v2 gave MEDIUM to all 10 equipment failures in a 40-message check.
+# Text is normalised first: lower case, ё→е, single spaces. Patterns are Python regular expressions.
+version: v3
+groups:
+  critical:
+    level: CRITICAL
+    rules:
+      - {id: crit_critical_situation, pattern: '\bкритическ\w*\s+(?:ситуаци\w*|состояни\w*|случа\w*)'}
+      - {id: crit_line_stopped,    pattern: '\b(?:производств\w*|лини\w*|цех\w*|завод\w*|отделени\w*)\b(?:\s+\S+){0,3}?\s+(?:остановл\w*|остановил\w*|стоит\b|встал\w*)'}
+      - {id: crit_stopped_line,    pattern: '\b(?:остановк\w*|остановил\w*|остановлен\w*)\b(?:\s+\S+){0,2}?\s+(?:производств\w*|лини\w*|цех\w*|завод\w*)'}
+      - {id: crit_accident,        pattern: '\bавари(?:я|и|ю|ей|ями|ях)\b|\bаварийн\w+\s+ситуаци\w*'}
+      - {id: crit_downtime,        pattern: '\bпростаива\w*|\bпростой (?:производств\w*|лини\w*|оборудовани\w*)'}
+      - {id: crit_patient_risk,    pattern: '\bугроз\w*\s+(?:жизни|здоровью|пациент\w*)'}
+  urgent:
+    level: HIGH
+    rules:
+      - {id: urg_urgent,           pattern: '(?<!не )(?<!не очень )\bсрочн\w*'}
+      - {id: urg_today_need,       pattern: '\b(?:нужн\w*|надо|необходим\w*|требуется|нужен)\b(?:\s+\S+){0,4}?\s+(?:сегодня|завтра)\b|\b(?:сегодня|завтра)\b(?:\s+\S+){0,3}?\s+(?:нужн\w*|надо|необходим\w*)\b'}
+      - {id: urg_today_request,    pattern: '\b(?:можно|получится|сможете|успеете|возможно|возможность|отправите|доставите|привезете|приехать|доставить|отправить|ждать)\b(?:\s+\S+){0,5}?\s+сегодня\b|\bсегодня\b(?:\s+\S+){0,3}?\s+(?:получится|сможете|успеете|доставите|привезете|отправите|куплю|заберем|оплатим)\b|\bесли можно сегодня\b'}
+      - {id: urg_waiting_escalation, pattern: '\bпоторопит\w*|\b(?:\d+|две|три|четыре|пять)\s+(?:недел\w*|дн\w*|месяц\w*)\s+прошл\w*|\bноль ответа\b|\bникто не отвечает\b'}
+      - {id: urg_by_tomorrow,      pattern: '\bдо завтра\b|\bк завтрашн\w*|\bне позднее (?:сегодня|завтра)\b'}
+      - {id: urg_immediately,      pattern: '\bнемедленн\w*'}
+      - {id: urg_asap,             pattern: '\bв кратчайш\w* срок\w*|\bкак можно (?:скорее|быстрее)\b|\basap\b'}
+      - {id: urg_within_week,      pattern: '\bв течение (?:недели|[1-7] дн\w*)\b'}
+      - {id: urg_end_of_week,      pattern: '\bдо конца недели\b'}
+  equipment_failure:
+    level: HIGH
+    rules:
+      - {id: fail_noun_verb,       pattern: '\b(?:аппарат\w*|прибор\w*|датчик\w*|монитор\w*|принтер\w*|рентген\w*|узи|экг|ээг|оптик\w*|кабел\w*|эндоскоп\w*|стерилизатор\w*|автоклав\w*|ламп\w*|штатив\w*|дисплей\w*|анализатор\w*|оборудовани\w*|компрессор\w*|насос\w*|кольпоскоп\w*|дефибриллятор\w*|аккумулятор\w*)\b(?:\s+\S+){0,3}?\s+(?:не работает|не работают|не включается|сломал\w*|сломан\w*|вышел из строя|вышла из строя|вышло из строя|неисправ\w*|сгорел\w*|выдает ошибку|выдаёт ошибку)'}
+      - {id: fail_problem_with,    pattern: '\bпроблем\w*\s+с\s+(?:\S+\s+)?(?:аппарат\w*|прибор\w*|датчик\w*|монитор\w*|принтер\w*|рентген\w*|узи|оптик\w*|эндоскоп\w*|стерилизатор\w*|автоклав\w*|анализатор\w*|оборудовани\w*|дефибриллятор\w*)'}
+      - {id: fail_verb_noun,       pattern: '\b(?:сломал\w*|сломан\w*|вышел из строя|вышла из строя|вышло из строя|неисправн\w*|сгорел\w*|поломк\w*)\b(?:\s+\S+){0,3}?\s+(?:аппарат\w*|прибор\w*|датчик\w*|монитор\w*|принтер\w*|рентген\w*|узи|оптик\w*|кабел\w*|эндоскоп\w*|стерилизатор\w*|автоклав\w*|ламп\w*|штатив\w*|анализатор\w*|оборудовани\w*|кольпоскоп\w*|дефибриллятор\w*)'}
+  deferred:
+    level: LOW
+    rules:
+      - {id: low_not_urgent,       pattern: '\bне (?:очень )?срочн\w*'}
+      - {id: low_researching,      pattern: '\bпока изучаем\b'}
+      - {id: low_terms_unknown,    pattern: '\bсроки? (?:закупки )?не определен\w*'}
+      - {id: low_next_year,        pattern: '\bв следующем году\b|\bна следующий год\b'}
+      - {id: low_long_term,        pattern: '\bна перспективу\b'}
+  manager_required:
+    rules:
+      - {id: mgr_claim,            pattern: '\bпретензи\w*|\bрекламаци\w*|\bжалоб\w*'}
+      - {id: mgr_tender,           pattern: '\bтендер\w*|\bгосзакуп\w*|\bконкурс\w*'}
+      - {id: mgr_return,           pattern: '\bвозврат\w*'}
+      - {id: mgr_contact_request,  pattern: '\bсвязаться с\b|\bсвяжитесь\b|\bперезвоните\b'}
+  out_of_scope:
+    rules:
+      - {id: oos_cooperation,      pattern: '\bсотрудничеств\w*|\bсотрудничать\b|\bпартнерств\w*'}
+      - {id: oos_unclear_need,     pattern: '\bне (?:можем|могу) (?:\S+ ){0,2}?сформулировать\b|\bс чего (?:лучше )?начать\b'}
+      - {id: oos_job,              pattern: '\bваканси\w*|\bрезюме\b|\bтрудоустро\w*'}
+      - {id: oos_advertising,      pattern: '\bреклам(?!аци)\w*|\bпредлагаем (?:вам )?(?:свои |наши )?услуг\w*'}

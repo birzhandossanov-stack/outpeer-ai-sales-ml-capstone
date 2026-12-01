@@ -9,8 +9,8 @@ model:
   require_fingerprint: true
 
 rules:
-  version: v2            # v1 = src/priority.py (Capstone baseline), v2 = config/rules_v2.yaml
-  file: config/rules_v2.yaml
+  version: v3            # v1 = src/priority.py (Capstone baseline), v2 = config/rules_v2.yaml, v3 = rules_v3.yaml (checked on real messages)
+  file: config/rules_v3.yaml
 
 gate:
   version: v1

@@ -53,3 +53,15 @@ synthetic:
 pii:
   - {id: P01, text: "Прошу перезвонить по номеру +7 701 123 45 67, нужна стоимость.", must_not_store: ["701 123 45 67", "+7 701"]}
   - {id: P02, text: "Пишите на buyer@example.com, БИН 123456789012, нужен прайс.", must_not_store: ["buyer@example.com", "123456789012"]}
+rules_v3:
+  # Synthetic paraphrases of error patterns found when rules v2 met real anonymised messages
+  # (reports/PRIORITY_RULES_EVALUATION.md). Written for this fixture; not client text.
+  - {id: R01, text: "Сколько стоит светильник с аварийным питанием?", expect: {priority: MEDIUM}}
+  - {id: R02, text: "Для нашего склада критически важна быстрая доставка электроники.", expect: {priority: MEDIUM}}
+  - {id: R03, text: "Что там с шкафом вашего производства? Сколько будет стоить?", expect: {priority: MEDIUM}}
+  - {id: R04, text: "Завтра позвоню, сегодня меня не будет.", expect: {priority: MEDIUM}}
+  - {id: R05, text: "Монитор пациента не работает, нужен инженер.", expect: {priority: HIGH, manager_required: true}}
+  - {id: R06, text: "У нас сломался кабель на кольпоскопе.", expect: {priority: HIGH, manager_required: true}}
+  - {id: R07, text: "Скажите, сегодня получится доставить заказ?", expect: {priority: HIGH}}
+  - {id: R08, text: "Ответьте, уже две недели прошло.", expect: {priority: HIGH}}
+  - {id: R09, text: "Цена нужна до завтра.", expect: {priority: HIGH}}

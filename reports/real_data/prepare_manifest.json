@@ -1,0 +1,30 @@
+{
+  "source_messages": 303441,
+  "source_inbound": 164832,
+  "source_chats": 9018,
+  "source_period": [
+    "2015-06-21",
+    "2026-08-13"
+  ],
+  "chats_selected": 7137,
+  "inbound_in_selected_chats": 124188,
+  "inbound_dropped_noise": {
+    "greeting_ack": 17497,
+    "no_words": 3891,
+    "file_name": 3656,
+    "site_template": 1546
+  },
+  "name_list_size": 641,
+  "replicas_all": 63713,
+  "replicas_le_1000_chars": 63490,
+  "replicas_dup_across_chats": 7842,
+  "replicas_per_year": {
+    "2020": 2761,
+    "2021": 10419,
+    "2022": 6359,
+    "2023": 3502,
+    "2024": 12561,
+    "2025": 16973,
+    "2026": 10915
+  }
+}

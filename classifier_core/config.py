@@ -23,8 +23,8 @@ class ModelSettings(_Strict):
 
 
 class RulesSettings(_Strict):
-    version: Literal["v1", "v2"] = "v2"
-    file: str = "config/rules_v2.yaml"
+    version: Literal["v1", "v2", "v3"] = "v3"
+    file: str = "config/rules_v3.yaml"
 
 
 class GateSettings(_Strict):

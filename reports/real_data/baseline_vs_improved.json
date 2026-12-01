@@ -1,0 +1,374 @@
+{
+  "test_set": {
+    "n": 200,
+    "label_counts": {
+      "other": 126,
+      "price_request": 40,
+      "delivery_request": 22,
+      "technical_question": 10,
+      "service_request": 2
+    },
+    "labels": "AI annotator, two independent passes, adjudicated (01.12.2026); not human-verified"
+  },
+  "train_set": {
+    "n": 700,
+    "labels": "AI annotator, single pass (this work); not human-verified"
+  },
+  "selected_model": {
+    "model": "word_char_lr",
+    "train_data": "real_700"
+  },
+  "systems": {
+    "A_frozen": {
+      "system": "A frozen synthetic model",
+      "macro_f1_4": 0.1619,
+      "macro_f1_4_ci95": [
+        0.114,
+        0.2084
+      ],
+      "weighted_f1_5": 0.11,
+      "accuracy": 0.145,
+      "per_class": {
+        "delivery_request": {
+          "precision": 0.1,
+          "recall": 0.091,
+          "f1": 0.095,
+          "support": 22
+        },
+        "other": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 126
+        },
+        "price_request": {
+          "precision": 0.411,
+          "recall": 0.575,
+          "f1": 0.479,
+          "support": 40
+        },
+        "service_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "technical_question": {
+          "precision": 0.04,
+          "recall": 0.4,
+          "f1": 0.073,
+          "support": 10
+        }
+      },
+      "confusion_rows_true_cols_pred": {
+        "labels": [
+          "delivery_request",
+          "other",
+          "price_request",
+          "service_request",
+          "technical_question"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            10,
+            1,
+            9
+          ],
+          [
+            12,
+            0,
+            18,
+            21,
+            75
+          ],
+          [
+            5,
+            0,
+            23,
+            2,
+            10
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "B_frozen_gate": {
+      "system": "B frozen + product gate v1",
+      "macro_f1_4": 0.383,
+      "macro_f1_4_ci95": [
+        0.3119,
+        0.4547
+      ],
+      "weighted_f1_5": 0.558,
+      "accuracy": 0.51,
+      "per_class": {
+        "delivery_request": {
+          "precision": 0.118,
+          "recall": 0.091,
+          "f1": 0.103,
+          "support": 22
+        },
+        "other": {
+          "precision": 0.849,
+          "recall": 0.579,
+          "f1": 0.689,
+          "support": 126
+        },
+        "price_request": {
+          "precision": 0.451,
+          "recall": 0.575,
+          "f1": 0.505,
+          "support": 40
+        },
+        "service_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "technical_question": {
+          "precision": 0.167,
+          "recall": 0.4,
+          "f1": 0.235,
+          "support": 10
+        }
+      },
+      "confusion_rows_true_cols_pred": {
+        "labels": [
+          "delivery_request",
+          "other",
+          "price_request",
+          "service_request",
+          "technical_question"
+        ],
+        "matrix": [
+          [
+            2,
+            4,
+            10,
+            1,
+            5
+          ],
+          [
+            10,
+            73,
+            14,
+            19,
+            10
+          ],
+          [
+            5,
+            6,
+            23,
+            1,
+            5
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            3,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "C_real_v2": {
+      "system": "C word_char_lr trained on 700 real",
+      "macro_f1_4": 0.6987,
+      "macro_f1_4_ci95": [
+        0.5644,
+        0.793
+      ],
+      "weighted_f1_5": 0.798,
+      "accuracy": 0.805,
+      "per_class": {
+        "delivery_request": {
+          "precision": 0.583,
+          "recall": 0.636,
+          "f1": 0.609,
+          "support": 22
+        },
+        "other": {
+          "precision": 0.869,
+          "recall": 0.897,
+          "f1": 0.883,
+          "support": 126
+        },
+        "price_request": {
+          "precision": 0.714,
+          "recall": 0.75,
+          "f1": 0.732,
+          "support": 40
+        },
+        "service_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "technical_question": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.571,
+          "support": 10
+        }
+      },
+      "confusion_rows_true_cols_pred": {
+        "labels": [
+          "delivery_request",
+          "other",
+          "price_request",
+          "service_request",
+          "technical_question"
+        ],
+        "matrix": [
+          [
+            14,
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            113,
+            7,
+            0,
+            0
+          ],
+          [
+            2,
+            8,
+            30,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            2,
+            0,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "comparable_3class_valid_rows": {
+    "A_frozen": {
+      "n": 72,
+      "macro_f1_3": 0.3244,
+      "ci95": [
+        0.2206,
+        0.4287
+      ],
+      "accuracy": 0.4028
+    },
+    "B_frozen_gate": {
+      "n": 72,
+      "macro_f1_3": 0.3588,
+      "ci95": [
+        0.2379,
+        0.4702
+      ],
+      "accuracy": 0.4028
+    },
+    "C_real_v2": {
+      "n": 72,
+      "macro_f1_3": 0.6965,
+      "ci95": [
+        0.5454,
+        0.8104
+      ],
+      "accuracy": 0.6667
+    }
+  },
+  "paired_bootstrap_macro_f1_4": {
+    "C_minus_A": {
+      "mean_diff": 0.5306,
+      "ci95": [
+        0.4092,
+        0.6354
+      ],
+      "share_diff_le_0": 0.0
+    },
+    "C_minus_B": {
+      "mean_diff": 0.3106,
+      "ci95": [
+        0.1959,
+        0.4202
+      ],
+      "share_diff_le_0": 0.0
+    }
+  },
+  "mcnemar_accuracy": {
+    "C_vs_A": {
+      "only_new_correct": 136,
+      "only_old_correct": 4,
+      "exact_p": 0.0
+    },
+    "C_vs_B": {
+      "only_new_correct": 66,
+      "only_old_correct": 7,
+      "exact_p": 0.0
+    }
+  },
+  "cost": {
+    "C_fit_seconds": 1.29,
+    "C_inference_ms_per_message": 0.135,
+    "C_model_pickle_kb": 1142.4
+  },
+  "sensitivity_blind_reannotation": {
+    "agreement_with_reference_5label": 0.955,
+    "A_frozen_macro_f1_4": 0.149,
+    "B_frozen_gate_macro_f1_4": 0.3568,
+    "C_real_v2_macro_f1_4": 0.6729
+  },
+  "confidence": {
+    "C_ece_10bins": 0.1453,
+    "A_ece_10bins": 0.2001,
+    "C_conf_median_correct": 0.703,
+    "C_conf_median_wrong": 0.549,
+    "C_conf_max": 0.972,
+    "abstention": {
+      "rule": "in-scope prediction shown only if max proba >= threshold fixed on training OOF (precision >= 0.80)",
+      "threshold": 0.55,
+      "oof_precision": 0.816,
+      "oof_n": 98,
+      "test_shown_n": 47,
+      "test_shown_precision": 0.766,
+      "test_inscope_true_n": 74,
+      "test_inscope_covered_correct": 36
+    }
+  }
+}

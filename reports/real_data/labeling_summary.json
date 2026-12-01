@@ -1,0 +1,175 @@
+{
+  "train": {
+    "n": 700,
+    "status": {
+      "out_of_scope": 353,
+      "valid": 218,
+      "insufficient_context": 128,
+      "ambiguous": 1
+    },
+    "label5": {
+      "other": 482,
+      "price_request": 102,
+      "delivery_request": 73,
+      "technical_question": 37,
+      "service_request": 6
+    },
+    "intent_v2": {
+      "context_reply": 276,
+      "price_quote": 104,
+      "other_non_sales": 95,
+      "availability": 53,
+      "product_need": 41,
+      "documents_compliance": 37,
+      "technical_spec": 27,
+      "payment_terms": 25,
+      "delivery_logistics": 20,
+      "order_status": 14,
+      "service_repair": 6,
+      "complaint": 2
+    },
+    "urgency": {
+      "normal": 676,
+      "high": 17,
+      "low": 7
+    },
+    "residual_pii_flagged": 29,
+    "years": {
+      "2020": 16,
+      "2021": 83,
+      "2022": 55,
+      "2023": 52,
+      "2024": 157,
+      "2025": 197,
+      "2026": 140
+    }
+  },
+  "test": {
+    "n": 200,
+    "label5": {
+      "other": 126,
+      "price_request": 40,
+      "delivery_request": 22,
+      "technical_question": 10,
+      "service_request": 2
+    },
+    "intent_v2_blind_pass": {
+      "context_reply": 71,
+      "price_quote": 37,
+      "product_need": 24,
+      "other_non_sales": 24,
+      "availability": 21,
+      "documents_compliance": 8,
+      "technical_spec": 6,
+      "delivery_logistics": 4,
+      "payment_terms": 2,
+      "order_status": 2,
+      "service_repair": 1
+    }
+  },
+  "intent_by_label5_train": {
+    "availability": {
+      "delivery_request": 51,
+      "other": 2,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "complaint": {
+      "delivery_request": 0,
+      "other": 2,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "context_reply": {
+      "delivery_request": 0,
+      "other": 276,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "delivery_logistics": {
+      "delivery_request": 17,
+      "other": 3,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "documents_compliance": {
+      "delivery_request": 0,
+      "other": 24,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 13
+    },
+    "order_status": {
+      "delivery_request": 5,
+      "other": 9,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "other_non_sales": {
+      "delivery_request": 0,
+      "other": 95,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "payment_terms": {
+      "delivery_request": 0,
+      "other": 21,
+      "price_request": 4,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "price_quote": {
+      "delivery_request": 0,
+      "other": 6,
+      "price_request": 98,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "product_need": {
+      "delivery_request": 0,
+      "other": 41,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 0
+    },
+    "service_repair": {
+      "delivery_request": 0,
+      "other": 0,
+      "price_request": 0,
+      "service_request": 6,
+      "technical_question": 0
+    },
+    "technical_spec": {
+      "delivery_request": 0,
+      "other": 3,
+      "price_request": 0,
+      "service_request": 0,
+      "technical_question": 24
+    }
+  },
+  "agreement_blind_pass_vs_reference_test": {
+    "seven_categories": {
+      "agreement": 0.825,
+      "kappa": 0.768
+    },
+    "five_labels": {
+      "agreement": 0.955,
+      "kappa": 0.917
+    },
+    "class_on_both_valid": {
+      "n": 69,
+      "agreement": 0.986,
+      "kappa": 0.976
+    },
+    "status_4": {
+      "agreement": 0.83,
+      "kappa": 0.747
+    }
+  }
+}
