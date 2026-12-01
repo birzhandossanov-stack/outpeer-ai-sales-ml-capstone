@@ -30,6 +30,7 @@
       "label",
       "margin",
       "model_top1",
+      "probabilities",
       "second"
     ],
     "ClassifyRequest": [

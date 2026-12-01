@@ -49,6 +49,7 @@ class Category(BaseModel):
     margin: float
     known_tokens: int
     model_top1: CategoryOption
+    probabilities: dict[str, float]
 
 
 class FiredRuleOut(BaseModel):

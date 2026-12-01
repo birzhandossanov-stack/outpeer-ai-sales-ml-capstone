@@ -45,7 +45,7 @@ class ClassifierService:
         return self.engine is not None
 
     def _option(self, code: str, probability: float) -> CategoryOption:
-        return CategoryOption(code=code, label=CATEGORY_LABELS[code], confidence=round(probability, 4))
+        return CategoryOption(code=code, label=CATEGORY_LABELS[code], confidence=round(probability, 6))
 
     def classify(self, request: ClassifyRequest) -> ClassifyResponse:
         if not self.ready:
@@ -81,10 +81,11 @@ class ClassifierService:
         category = Category(
             code=decision.category,
             label=CATEGORY_LABELS[decision.category] if decision.category else STATUS_LABELS["UNKNOWN"],
-            confidence=round(ml.p1, 4) if decision.category else None,
+            confidence=round(ml.p1, 6) if decision.category else None,
             second=self._option(ml.top2, ml.p2) if decision.show_second else None,
-            margin=round(ml.margin, 4), known_tokens=ml.known_tokens,
+            margin=round(ml.margin, 6), known_tokens=ml.known_tokens,
             model_top1=self._option(ml.top1, ml.p1),
+            probabilities={c: round(v, 6) for c, v in ml.probs.items()},
         )
         response = ClassifyResponse(
             request_id=str(uuid.uuid4()), created_at=datetime.now(timezone.utc), category=category,
