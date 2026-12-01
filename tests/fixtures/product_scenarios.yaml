@@ -1,0 +1,55 @@
+# Product regression scenarios. NOT model evaluation data: never used for training or tuning.
+# T1-T3 are the author's manual tests (author-written, not client messages), kept verbatim.
+# All other texts are synthetic, written for product behaviour (rules, gate, UI), 2026-12-01.
+# Expectations cover the product layers. A category is asserted only where noted.
+mandatory:
+  - id: T1
+    source: author_manual_test
+    text: "Просим направить коммерческое предложение на поставку промышленной запорной арматуры. Необходимо указать наличие на складе, сроки поставки и условия оплаты. Просьба предоставить ответ в кратчайшие сроки."
+    raw_model: {top1: price_request, p1: 0.3952}
+    expect: {status: NEEDS_REVIEW, category: price_request, second: delivery_request, priority: HIGH, priority_v1: MEDIUM}
+  - id: T2
+    source: author_manual_test
+    text: "Добрый день. Хотели бы обсудить возможность сотрудничества. У нас есть определённые потребности, но пока не можем точно сформулировать техническое задание. Подскажите, пожалуйста, с чего лучше начать?"
+    raw_model: {top1: technical_question, p1: 0.4491}
+    expect: {status: UNKNOWN, category: null, priority: MEDIUM, priority_v1: MEDIUM}
+  - id: T3
+    source: author_manual_test
+    text: "Критическая ситуация! Производство остановлено из-за выхода из строя запорной арматуры. Необходимо срочно поставить замену сегодня. Просим немедленно связаться с ответственным лицом и подтвердить наличие товара."
+    raw_model: {top1: technical_question, p1: 0.3515}
+    expect: {status_in: [NEEDS_REVIEW, UNKNOWN], priority: CRITICAL, manager_required: true, priority_v1: HIGH}
+synthetic:
+  # out of scope / nothing to classify -> UNKNOWN
+  - {id: S01, text: "Привет", expect: {status: UNKNOWN}}
+  - {id: S02, text: "Предлагаем сотрудничество", expect: {status: UNKNOWN}}
+  - {id: S03, text: "Добрый вечер! Рассматриваете ли вы партнёрство с дистрибьюторами?", expect: {status: UNKNOWN}}
+  - {id: S04, text: "Есть ли у вас открытые вакансии менеджера по продажам?", expect: {status: UNKNOWN}}
+  - {id: S05, text: "Предлагаем вам свои услуги по продвижению сайта.", expect: {status: UNKNOWN}}
+  - {id: S06, text: "qwerty asdf zxcv", expect: {status: UNKNOWN}}
+  - {id: S07, text: "Спасибо, всё получили!", expect: {status: UNKNOWN}}
+  # clear in-domain requests: category suggested, always reviewed
+  - {id: S10, text: "Пришлите, пожалуйста, стоимость двух мониторов пациента с НДС.", expect: {category: price_request}}
+  - {id: S11, text: "Какая цена на базовый набор расходников?", expect: {category: price_request}}
+  - {id: S12, text: "Когда сможете отгрузить заказ и какой срок доставки до Караганды?", expect: {category: delivery_request}}
+  - {id: S13, text: "Подскажите дату поставки оборудования на объект.", expect: {category: delivery_request}}
+  - {id: S14, text: "Какие интерфейсы передачи данных поддерживает анализатор?", expect: {category: technical_question}}
+  - {id: S15, text: "Нужны габариты и требования к электропитанию прибора.", expect: {category: technical_question}}
+  - {id: S16, text: "Аппарат выдаёт ошибку при включении, нужен сервисный инженер.", expect: {category: service_request}}
+  - {id: S17, text: "Требуется ремонт и диагностика центрифуги.", expect: {category: service_request}}
+  # priority rules v2
+  - {id: S20, text: "Авария на линии, производство остановлено, нужна помощь сегодня.", expect: {priority: CRITICAL, manager_required: true}}
+  - {id: S21, text: "Цех стоит третий день, оборудование простаивает без запчастей.", expect: {priority: CRITICAL}}
+  - {id: S22, text: "Нужна срочная поставка расходников.", expect: {priority: HIGH, priority_v1: MEDIUM}}
+  - {id: S23, text: "Ответьте как можно скорее по цене.", expect: {priority: HIGH}}
+  - {id: S24, text: "Не срочно, пришлите прайс.", expect: {priority: LOW, priority_v1: LOW}}
+  - {id: S25, text: "Это не очень срочная закупка, на перспективу.", expect: {priority: LOW}}
+  - {id: S26, text: "Пока изучаем рынок, но цена нужна сегодня.", expect: {priority: HIGH, conflict: true, status: NEEDS_REVIEW}}
+  - {id: S27, text: "Закупка планируется в следующем году.", expect: {priority: LOW}}
+  - {id: S28, text: "Направляем претензию по качеству поставленного товара.", expect: {manager_required: true}}
+  - {id: S29, text: "Участвуем в тендере, нужна стоимость оборудования.", expect: {manager_required: true}}
+  # mixed intents: second category may be shown, never automated
+  - {id: S30, text: "Сколько стоит анализатор и когда сможете доставить?", expect: {review_required: true}}
+  - {id: S31, text: "Нужна цена и технические характеристики дефибриллятора.", expect: {review_required: true}}
+pii:
+  - {id: P01, text: "Прошу перезвонить по номеру +7 701 123 45 67, нужна стоимость.", must_not_store: ["701 123 45 67", "+7 701"]}
+  - {id: P02, text: "Пишите на buyer@example.com, БИН 123456789012, нужен прайс.", must_not_store: ["buyer@example.com", "123456789012"]}

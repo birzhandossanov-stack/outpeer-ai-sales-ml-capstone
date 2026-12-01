@@ -1,0 +1,20 @@
+{
+  "model_id": "outpeer-capstone-classifier-v1",
+  "description": "Frozen Capstone classifier: word TF-IDF (1,2) + LogisticRegression C=1.0, class_weight=balanced, 4 classes. Not retrained or modified by the product.",
+  "classes": ["delivery_request", "price_request", "service_request", "technical_question"],
+  "training_data": "synthetic only: training v2, 294 rows, SHA-256 0ae86d05b55b57898fdf853d3c3fa5dc366cbddfb6552451a09aefa36b564636 (python -m src.build_training_v2)",
+  "rebuild": "python -m src.build_training_v2 --output data/demo_training_v2_synthetic.csv && python -m src.train data/demo_training_v2_synthetic.csv --output-dir models/demo --demo",
+  "prediction_fingerprint": "2991d0dad3d3d98377c2355ec13b639bd5747299e39c610b60f5534e916439b8",
+  "fingerprint_method": "SHA-256 of JSON {classes, predict_proba rounded to 6 decimals} on src/evaluate_holdout.py CASES + src/evaluate_stress.py CASES (56 texts); verified identical on Python 3.11 and 3.13 with scikit-learn 1.9.1 on 2026-12-01",
+  "known_joblib_sha256": {
+    "python_3.11": "4138975e54e82649a3afbf093c3fba85a53e1a4bc93343c076bc22a01d8bb105",
+    "python_3.13": "69331627a2eefa62d510f40222de22b7b97d9c8c6432c6b4d3f85850ddfe0863"
+  },
+  "published_metrics_reference": "README.md and reports/EVALUATION_PROTOCOL.md (unchanged): frozen final synthetic Macro-F1 0.622 (N=40); real-world diagnostic 0.324 (N=72, AI-labelled, not human-verified)",
+  "limitations": [
+    "Обучена только на 294 синтетических примерах.",
+    "Четыре класса; класса «другое» нет: 63 % реальных реплик вне этих классов.",
+    "Уверенность не откалибрована: на новых формулировках не выше 0,66.",
+    "Текст без слов из словаря модели всегда получает «Технический вопрос» с 0,284; продукт показывает такой случай как «Не определено»."
+  ]
+}

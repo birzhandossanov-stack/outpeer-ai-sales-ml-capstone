@@ -1,0 +1,43 @@
+# Priority rules v2 (business rules, not ML). Text is normalised first: lower case, ё→е, single spaces.
+# Patterns are Python regular expressions. Every rule has a stable id; only ids are stored in history.
+version: v2
+groups:
+  critical:
+    level: CRITICAL
+    rules:
+      - {id: crit_critical_word,   pattern: '\bкритическ\w*'}
+      - {id: crit_line_stopped,    pattern: '\b(?:производств\w*|лини\w*|цех\w*|завод\w*|отделени\w*)\b(?:\s+\S+){0,3}?\s+(?:остановл\w*|остановил\w*|стоит|встал\w*)'}
+      - {id: crit_stopped_line,    pattern: '\b(?:остановк\w*|остановил\w*|остановлен\w*)\b(?:\s+\S+){0,2}?\s+(?:производств\w*|лини\w*|цех\w*|завод\w*)'}
+      - {id: crit_accident,        pattern: '\bавари\w*'}
+      - {id: crit_downtime,        pattern: '\bпростаива\w*|\bпростой (?:производств\w*|лини\w*|оборудовани\w*)'}
+      - {id: crit_patient_risk,    pattern: '\bугроз\w*\s+(?:жизни|здоровью|пациент\w*)'}
+  urgent:
+    level: HIGH
+    rules:
+      - {id: urg_urgent,           pattern: '(?<!не )(?<!не очень )\bсрочн\w*'}
+      - {id: urg_today,            pattern: '\bсегодня\b'}
+      - {id: urg_tomorrow,         pattern: '\bзавтра\b'}
+      - {id: urg_immediately,      pattern: '\bнемедленн\w*'}
+      - {id: urg_asap,             pattern: '\bв кратчайш\w* срок\w*|\bкак можно (?:скорее|быстрее)\b|\basap\b'}
+      - {id: urg_within_week,      pattern: '\bв течение (?:недели|[1-7] дн\w*)\b'}
+      - {id: urg_end_of_week,      pattern: '\bдо конца недели\b'}
+  deferred:
+    level: LOW
+    rules:
+      - {id: low_not_urgent,       pattern: '\bне (?:очень )?срочн\w*'}
+      - {id: low_researching,      pattern: '\bпока изучаем\b'}
+      - {id: low_terms_unknown,    pattern: '\bсроки? (?:закупки )?не определен\w*'}
+      - {id: low_next_year,        pattern: '\bв следующем году\b'}
+      - {id: low_long_term,        pattern: '\bна перспективу\b'}
+  manager_required:
+    rules:
+      - {id: mgr_claim,            pattern: '\bпретензи\w*|\bрекламаци\w*|\bжалоб\w*'}
+      - {id: mgr_tender,           pattern: '\bтендер\w*|\bгосзакуп\w*|\bконкурс\w*'}
+      - {id: mgr_return,           pattern: '\bвозврат\w*'}
+      - {id: mgr_contact_request,  pattern: '\bсвязаться с\b|\bсвяжитесь\b|\bперезвоните\b'}
+  out_of_scope:
+    rules:
+      - {id: oos_cooperation,      pattern: '\bсотрудничеств\w*|\bсотрудничать\b|\bпартнерств\w*'}
+      - {id: oos_unclear_need,     pattern: '\bне (?:можем|могу) (?:\S+ ){0,2}?сформулировать\b|\bс чего (?:лучше )?начать\b'}
+      - {id: oos_job,              pattern: '\bваканси\w*|\bрезюме\b|\bтрудоустро\w*'}
+      - {id: oos_advertising,      pattern: '\bреклам(?!аци)\w*|\bпредлагаем (?:вам )?(?:свои |наши )?услуг\w*'}

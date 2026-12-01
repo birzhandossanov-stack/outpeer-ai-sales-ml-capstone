@@ -1,0 +1,20 @@
+{
+  "src/evaluate_final.py": "f8eb4072c46bcf9d0567a332807438ad7d2afdd33d58d0e739245e87d4eb88a3",
+  "src/evaluate_holdout.py": "74f2b6fa07fabc3fa5df5bfd40b0dceb3bd10595c38d2b09c431a5036c18f1d5",
+  "src/evaluate_stress.py": "e5e8d75bea901cf481bc34cf5c0783bc1f8202e1ca3204b7a24b51e313ebe225",
+  "src/train.py": "635cafa38b9378ca0fa905b25a4ea7c9705b2346d1f1deefc8a976520b8f36cb",
+  "src/build_training_v2.py": "4cd402681f8457881b03aa7c271729c56478b97811b4489d657423db6a580c32",
+  "src/generate_demo_data.py": "e53bca10a59d0170edabaf8a3d95ad181f534e511c0ca8e293207c9a86e5f683",
+  "src/priority.py": "36881cb4deb72524f71b0a4ca1e404357243fb783697093c1446ae868e0f79a1",
+  "src/confidence_gate.py": "a98a2323e64cd5ecee3466f135cc4d46630e9f70bb6f7d9be2c67171500843ac",
+  "data/demo_synthetic.csv": "11258b9ef5fdb0ea5c4c3014f8aa939820ab0bbdb5d6646668d062c0db8f2438",
+  "README.md": "d5cece89d724b94245c32296b6078281d66c2146c13f48d2153fc4b64a6905be",
+  "reports/EVALUATION_PROTOCOL.md": "b5edc15e549584bf6264e4a6b5a89da0fb611e6c25ddee0392b5e17f501edcc5",
+  "Run Demo.bat": "d1880ca8b6abebbeef8fb39f6716adb0e48c2c66cb25c72232c4d83b6af56f03",
+  "reports/confidence_analysis.json": "e02e079c56f7d3f9e992948ec4b8c315a35911a7952c8cdb4ba0babc3ff7e80c",
+  "reports/model_comparison.json": "9d95d7d6f61335134c77d75629f92e6557e818aba0e1c9544e6fa3c52f258acc",
+  "reports/real_world_validation.json": "5a7f35771bf40d96c284348d6c56936b1fb8f51dcba748bedf0ac195e34f2795",
+  "reports/template_heldout_cv.json": "5b88b5333f3e401a140131b6ce71d8d778d5900dd871fa7c5f83a4dd8b7bddf0",
+  "reports/eda/hypothesis_tests.json": "ab934871bd82ae5bbd1ab7f2d87fa7af9252dff45e3d22e02d028f9c9ef0d14c",
+  "reports/eda/summary.json": "23a5516b4c1ee8caca73359164fc56eb036d88ed5fa2dc744ac74890b7b9a402"
+}

@@ -1,0 +1,34 @@
+# AI Sales Request Classifier — product configuration (v1).
+# Override the file with CLASSIFIER_CONFIG, single values with CLASSIFIER_* env vars (see classifier_core/config.py).
+model:
+  # Tried in order; the first existing file is loaded and checked against the model card fingerprint.
+  paths:
+    - models/demo/classifier.joblib
+    - models/classifier.joblib
+  card: config/model_card_v1.json
+  require_fingerprint: true
+
+rules:
+  version: v2            # v1 = src/priority.py (Capstone baseline), v2 = config/rules_v2.yaml
+  file: config/rules_v2.yaml
+
+gate:
+  version: v1
+  unknown_below: 0.30    # OOF accuracy in bin <0.30 = 0.50 (reports/confidence_analysis.json)
+  suggest_from: 0.40     # OOF accuracy in bin 0.40-0.50 = 0.93
+  margin_low: 0.10       # below: show the second category as an alternative
+  auto_enabled: false    # decision D6: no automatic commercial decisions
+
+history:
+  db_path: data/product/history.sqlite3
+  store_masked_text: false   # decision D5: no text by default
+  allow_raw_text: false
+  retention_days: 30
+
+limits:
+  max_text_chars: 2000
+  max_body_bytes: 16384
+
+api:
+  host: 127.0.0.1
+  port: 8000

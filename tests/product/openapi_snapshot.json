@@ -1,0 +1,118 @@
+{
+  "paths": {
+    "/health": [
+      "get"
+    ],
+    "/ready": [
+      "get"
+    ],
+    "/v1/model": [
+      "get"
+    ],
+    "/v1/classify": [
+      "post"
+    ],
+    "/v1/requests": [
+      "get"
+    ],
+    "/v1/requests/{request_id}": [
+      "get"
+    ],
+    "/v1/requests/{request_id}/review": [
+      "post"
+    ]
+  },
+  "components": {
+    "Category": [
+      "code",
+      "confidence",
+      "known_tokens",
+      "label",
+      "margin",
+      "model_top1",
+      "second"
+    ],
+    "ClassifyRequest": [
+      "channel",
+      "external_id",
+      "store_text",
+      "text"
+    ],
+    "ClassifyResponse": [
+      "api_version",
+      "category",
+      "created_at",
+      "decision",
+      "disclaimer",
+      "explanation",
+      "gate_version",
+      "model",
+      "priority",
+      "request_id",
+      "rules_version"
+    ],
+    "DecisionOut": [
+      "label",
+      "reasons",
+      "review_required",
+      "status",
+      "suggested_action"
+    ],
+    "HistoryRecord": [
+      "category",
+      "channel",
+      "created_at",
+      "external_id",
+      "final_category",
+      "final_priority",
+      "gate_version",
+      "known_tokens",
+      "margin",
+      "model_category",
+      "model_confidence",
+      "model_id",
+      "priority",
+      "reasons",
+      "request_id",
+      "review_action",
+      "review_comment",
+      "reviewed_at",
+      "reviewer",
+      "rules_fired",
+      "rules_version",
+      "second_category",
+      "status",
+      "text_len",
+      "text_masked",
+      "text_sha256"
+    ],
+    "ModelInfoOut": [
+      "classes",
+      "data",
+      "fingerprint",
+      "fingerprint_ok",
+      "gate_version",
+      "limitations",
+      "model_id",
+      "path",
+      "rules_version",
+      "sha256",
+      "sklearn_version"
+    ],
+    "Priority": [
+      "conflict",
+      "label",
+      "level",
+      "manager_required",
+      "reason",
+      "rules_fired"
+    ],
+    "ReviewRequest": [
+      "action",
+      "category",
+      "comment",
+      "priority",
+      "reviewer"
+    ]
+  }
+}
