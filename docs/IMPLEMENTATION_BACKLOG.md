@@ -1,6 +1,6 @@
 # AI Sales Request Classifier — Implementation Backlog
 
-**Версия:** 1.0 · **Дата:** 01.12.2026 · **Основа:** [`FINAL_PRODUCT_ARCHITECTURE.md`](FINAL_PRODUCT_ARCHITECTURE.md) (ссылки вида §N — на разделы этого документа)
+**Версия:** 1.1 · **Дата:** 01.12.2026 · решения D1–D8 приняты · **Основа:** [`FINAL_PRODUCT_ARCHITECTURE.md`](FINAL_PRODUCT_ARCHITECTURE.md) (ссылки вида §N — на разделы этого документа)
 **Базовый коммит:** `db073d4`
 
 ## Правила для всех задач
@@ -21,9 +21,9 @@
 ### P0-0. Зафиксировать состояние сдачи Capstone
 | | |
 |---|---|
-| Результат | Тег `capstone-submission-db073d4` на `db073d4`; ветка `product/v1`; вся работа P0–P1 идёт в ней до решения D1 |
+| Результат | Ветка `product/v1` от `db073d4` (решение D1); тег `capstone-submission-db073d4` по желанию автора; вся работа P0–P1 идёт в этой ветке |
 | Файлы | — (git) |
-| Зависимости | Решение автора D1 |
+| Зависимости | Решение D1 принято 01.12.2026 |
 | Приёмка | `git rev-list -n1 capstone-submission-db073d4` = `db073d4…`; ZIP в комплекте совпадает с тегом |
 | Тест | Ручная проверка; CI на ветке зелёный без изменений кода |
 | Размер | S |
@@ -111,10 +111,10 @@
 ### P0-9. Request History (SQLite)
 | | |
 |---|---|
-| Результат | Таблица `classifications` (request_id, created_at, channel, external_id, text_masked, text_sha256, text_raw NULL, model_*, rules_*, decision_*, final_category, final_priority, review_action, reviewer, reviewed_at, comment, model_id, rules_version, gate_version); индексы по `created_at`, `decision_status`; миграция при старте `CREATE TABLE IF NOT EXISTS` + `schema_version`; методы `save`, `get`, `list(status, limit, offset)`, `review` |
+| Результат | Таблица `classifications` (request_id, created_at, channel, external_id, text_sha256, text_len, text_masked NULL, text_raw NULL, model_*, rules_*, decision_*, final_category, final_priority, review_action, reviewer, reviewed_at, comment, model_id, rules_version, gate_version); индексы по `created_at`, `decision_status`; миграция при старте `CREATE TABLE IF NOT EXISTS` + `schema_version`; методы `save`, `get`, `list(status, limit, offset)`, `review` |
 | Файлы | `classifier_core/history.py` |
 | Зависимости | P0-2, P0-8 |
-| Приёмка | Без `store_text` поле `text_raw` = NULL; повторное ревью → `AlreadyReviewed`; БД в `tmp_path` в тестах |
+| Приёмка | По умолчанию `text_masked` и `text_raw` = NULL (D5); повторное ревью → `AlreadyReviewed`; БД в `tmp_path` в тестах |
 | Тест | `tests/product/test_history.py` |
 | Размер | M |
 
@@ -124,7 +124,7 @@
 | Результат | `ClassifierService.classify(req) → ClassifyResponse`, `review(id, req)`, `list`, `get`, `model_info()`; один экземпляр на процесс |
 | Файлы | `classifier_core/service.py` |
 | Зависимости | P0-3…P0-9 |
-| Приёмка | Ответ полностью соответствует §7.1; три сценария T1–T3 (синтетические аналоги ручных тестов) дают: T1 `price_request` + review; T2 `UNKNOWN`; T3 `CRITICAL` + `NEEDS_REVIEW` |
+| Приёмка | Ответ полностью соответствует §7.1; ручные тесты автора T1–T3 дают ожидания §16 п.3 архитектуры |
 | Тест | `tests/product/test_service.py` |
 | Размер | M |
 
