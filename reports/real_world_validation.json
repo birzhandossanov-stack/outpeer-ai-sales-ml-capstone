@@ -1,0 +1,176 @@
+{
+  "evaluation_type": "real_world_anonymised_sample_diagnostic",
+  "frozen_model_no_retraining_no_threshold_tuning": true,
+  "n_total": 200,
+  "status_counts": {
+    "valid": 74,
+    "ambiguous": 2,
+    "out_of_scope": 56,
+    "insufficient_context": 68
+  },
+  "status_shares": {
+    "valid": 0.37,
+    "ambiguous": 0.01,
+    "out_of_scope": 0.28,
+    "insufficient_context": 0.34
+  },
+  "valid_class_counts": {
+    "delivery_request": 22,
+    "price_request": 40,
+    "service_request": 2,
+    "technical_question": 10
+  },
+  "main_metric": {
+    "definition": "Macro-F1 over valid rows whose true class is in main_classes; predictions of any class count",
+    "main_classes": [
+      "delivery_request",
+      "price_request",
+      "technical_question"
+    ],
+    "n": 72,
+    "macro_f1": 0.3244,
+    "macro_f1_bootstrap_95ci": [
+      0.2206,
+      0.4287
+    ],
+    "accuracy": 0.4028,
+    "per_class_f1": {
+      "delivery_request": 0.1333,
+      "price_request": 0.5974,
+      "technical_question": 0.2424
+    },
+    "majority_baseline": {
+      "predict": "price_request",
+      "macro_f1": 0.2381
+    }
+  },
+  "all_valid_4class_reference": {
+    "n": 74,
+    "macro_f1": 0.2396,
+    "accuracy": 0.3919,
+    "confusion_matrix_labels": [
+      "delivery_request",
+      "price_request",
+      "service_request",
+      "technical_question"
+    ],
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        2,
+        10,
+        1,
+        9
+      ],
+      [
+        5,
+        23,
+        2,
+        10
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        1,
+        4
+      ]
+    ]
+  },
+  "minor_classes_not_informative": {
+    "service_request": {
+      "n": 2,
+      "correct": 0
+    }
+  },
+  "confidence_valid_correct": {
+    "n": 29,
+    "min": 0.307,
+    "median": 0.3927,
+    "max": 0.577,
+    "share_ge_0.50": 0.1724,
+    "share_ge_0.72": 0.0,
+    "share_ge_0.80": 0.0
+  },
+  "confidence_valid_wrong": {
+    "n": 45,
+    "min": 0.2613,
+    "median": 0.3219,
+    "max": 0.5219,
+    "share_ge_0.50": 0.0667,
+    "share_ge_0.72": 0.0,
+    "share_ge_0.80": 0.0
+  },
+  "confidence_all": {
+    "n": 200,
+    "min": 0.2613,
+    "median": 0.3212,
+    "max": 0.577,
+    "share_ge_0.50": 0.06,
+    "share_ge_0.72": 0.0,
+    "share_ge_0.80": 0.0
+  },
+  "non_valid_behaviour": {
+    "out_of_scope": {
+      "predicted_class_counts": {
+        "delivery_request": 6,
+        "price_request": 12,
+        "service_request": 12,
+        "technical_question": 26
+      },
+      "confidence": {
+        "n": 56,
+        "min": 0.2636,
+        "median": 0.285,
+        "max": 0.4661,
+        "share_ge_0.50": 0.0,
+        "share_ge_0.72": 0.0,
+        "share_ge_0.80": 0.0
+      }
+    },
+    "insufficient_context": {
+      "predicted_class_counts": {
+        "delivery_request": 6,
+        "price_request": 6,
+        "service_request": 9,
+        "technical_question": 47
+      },
+      "confidence": {
+        "n": 68,
+        "min": 0.2804,
+        "median": 0.2842,
+        "max": 0.5219,
+        "share_ge_0.50": 0.0588,
+        "share_ge_0.72": 0.0,
+        "share_ge_0.80": 0.0
+      }
+    },
+    "ambiguous": {
+      "predicted_class_counts": {
+        "delivery_request": 0,
+        "price_request": 0,
+        "service_request": 0,
+        "technical_question": 2
+      },
+      "confidence": {
+        "n": 2,
+        "min": 0.2842,
+        "median": 0.31,
+        "max": 0.3359,
+        "share_ge_0.50": 0.0,
+        "share_ge_0.72": 0.0,
+        "share_ge_0.80": 0.0
+      }
+    }
+  },
+  "predicted_class_counts_all": {
+    "delivery_request": 20,
+    "price_request": 56,
+    "service_request": 25,
+    "technical_question": 99
+  }
+}

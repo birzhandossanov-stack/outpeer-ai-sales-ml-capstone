@@ -1,0 +1,9 @@
+data/*
+!data/.gitkeep
+!data/demo_synthetic.csv
+models/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.venv/

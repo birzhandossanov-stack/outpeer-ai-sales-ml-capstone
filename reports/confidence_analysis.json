@@ -1,0 +1,137 @@
+{
+  "dataset": "synthetic_demo",
+  "evaluation": "confidence_diagnostic_training_oof_and_inspected_sets",
+  "not_real_world_validation": true,
+  "not_frozen_final_test": true,
+  "frozen_model_changed": false,
+  "model": "word TF-IDF (1,2) + LogisticRegression C=1.0 (recorded Capstone configuration); OOF re-fitted per fold, fixed suites use the src/train.py 75% partition",
+  "confidence_definition": "max predict_proba over 4 classes; uncalibrated; uniform guess = 0.25",
+  "thresholds_checked": {
+    "0.50": "src/confidence_gate.py: manager confirmation",
+    "0.72": "QA Sandbox abstention threshold (configured outside this repository)",
+    "0.80": "src/confidence_gate.py: auto-classification candidate"
+  },
+  "template_heldout_oof": {
+    "n": 1470,
+    "accuracy": 0.672108843537415,
+    "confidence_quantiles": {
+      "0.1": 0.2848772221745904,
+      "0.25": 0.3090325756532558,
+      "0.5": 0.34142641696916,
+      "0.75": 0.3805261232460468,
+      "0.9": 0.4381967804641457
+    },
+    "confidence_max": 0.6555803403892037,
+    "thresholds": {
+      "0.50": {
+        "coverage": 0.02585034013605442,
+        "accepted": 38,
+        "accuracy_accepted": 0.5
+      },
+      "0.72": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      },
+      "0.80": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      }
+    },
+    "auroc_confidence_vs_correct": 0.6679773464142322,
+    "accuracy_by_confidence_bin": [
+      {
+        "from": 0.0,
+        "to": 0.3,
+        "n": 283,
+        "accuracy": 0.49823321554770317
+      },
+      {
+        "from": 0.3,
+        "to": 0.35,
+        "n": 566,
+        "accuracy": 0.6042402826855123
+      },
+      {
+        "from": 0.35,
+        "to": 0.4,
+        "n": 336,
+        "accuracy": 0.7619047619047619
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "n": 247,
+        "accuracy": 0.9311740890688259
+      },
+      {
+        "from": 0.5,
+        "to": 1.0,
+        "n": 38,
+        "accuracy": 0.5
+      }
+    ]
+  },
+  "diagnostic_holdout_inspected": {
+    "n": 32,
+    "accuracy": 0.71875,
+    "confidence_quantiles": {
+      "0.1": 0.31774966288637957,
+      "0.25": 0.34361634619223114,
+      "0.5": 0.37221471615018875,
+      "0.75": 0.4420024324656948,
+      "0.9": 0.5005483296647746
+    },
+    "confidence_max": 0.6170481350015189,
+    "thresholds": {
+      "0.50": {
+        "coverage": 0.125,
+        "accepted": 4,
+        "accuracy_accepted": 1.0
+      },
+      "0.72": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      },
+      "0.80": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      }
+    },
+    "auroc_confidence_vs_correct": 0.7536231884057971
+  },
+  "stress_suite_inspected": {
+    "n": 24,
+    "accuracy": 0.875,
+    "confidence_quantiles": {
+      "0.1": 0.31609673798821986,
+      "0.25": 0.3661569796904184,
+      "0.5": 0.4176315195033262,
+      "0.75": 0.4600779427850508,
+      "0.9": 0.5253994260432031
+    },
+    "confidence_max": 0.5991806845303814,
+    "thresholds": {
+      "0.50": {
+        "coverage": 0.16666666666666666,
+        "accepted": 4,
+        "accuracy_accepted": 1.0
+      },
+      "0.72": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      },
+      "0.80": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy_accepted": null
+      }
+    },
+    "auroc_confidence_vs_correct": 1.0
+  },
+  "interpretation": "On wording not seen in training the max probability is mostly between 0.28 and 0.44 and never above 0.66. It ranks errors only weakly, and the 0.72 and 0.80 thresholds accept almost no new messages. No threshold is validated; every result needs manager review. No threshold was tuned here."
+}

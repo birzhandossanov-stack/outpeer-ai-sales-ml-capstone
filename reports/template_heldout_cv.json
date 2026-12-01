@@ -1,0 +1,26 @@
+{
+  "dataset": "synthetic_demo",
+  "evaluation": "diagnostic_cross_validation_on_training_data_only",
+  "not_real_world_validation": true,
+  "not_frozen_final_test": true,
+  "model": "word TF-IDF (1,2) + LogisticRegression C=1.0 (recorded Capstone configuration, re-fitted per fold)",
+  "frozen_model_changed": false,
+  "row_count": 294,
+  "template_group_count": 85,
+  "cv": "4-fold x 5 seeds [0, 1, 2, 3, 4]; std is population std over all folds",
+  "row_level_stratified_kfold": {
+    "mean_macro_f1": 0.9423197425439176,
+    "std_macro_f1": 0.02521121032139774,
+    "min_macro_f1": 0.8921731540152593,
+    "max_macro_f1": 0.9864468864468865,
+    "fold_count": 20
+  },
+  "template_heldout_stratified_group_kfold": {
+    "mean_macro_f1": 0.6648567407378908,
+    "std_macro_f1": 0.09823327213909813,
+    "min_macro_f1": 0.44747635958306275,
+    "max_macro_f1": 0.8436993228192105,
+    "fold_count": 20
+  },
+  "interpretation": "Row-level CV lets the same template appear in train and test. Template-held-out CV keeps each template in one fold and is the more conservative diagnostic estimate. Neither is the frozen final test."
+}

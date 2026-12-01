@@ -1,0 +1,48 @@
+{
+  "dataset": "synthetic_demo",
+  "evaluation": "eda_hypothesis_tests_on_training_data_only",
+  "not_real_world_validation": true,
+  "row_count": 294,
+  "alpha": 0.05,
+  "H1_char_length_equal_across_classes": {
+    "test": "Kruskal-Wallis H",
+    "statistic": 37.33970709754567,
+    "p_value": 3.899484291868921e-08,
+    "epsilon_squared": 0.11841278309498507,
+    "medians_by_class": {
+      "delivery_request": 64.0,
+      "price_request": 65.0,
+      "service_request": 61.0,
+      "technical_question": 75.5
+    },
+    "reject_h0_at_0_05": true
+  },
+  "H2_word_length_equal_across_classes": {
+    "test": "Kruskal-Wallis H",
+    "statistic": 30.12278112165248,
+    "p_value": 1.300374749893948e-06,
+    "epsilon_squared": 0.09352683145397407,
+    "medians_by_class": {
+      "delivery_request": 9.0,
+      "price_request": 8.0,
+      "service_request": 8.0,
+      "technical_question": 9.0
+    },
+    "reject_h0_at_0_05": true
+  },
+  "H3_digit_presence_independent_of_class": {
+    "test": "Chi-square test of independence",
+    "statistic": 0.37051962938804794,
+    "p_value": 0.9462628037241541,
+    "dof": 3,
+    "cramers_v": 0.03550029363623161,
+    "share_with_digit_by_class": {
+      "delivery_request": 0.8108108108108109,
+      "price_request": 0.8333333333333334,
+      "service_request": 0.8333333333333334,
+      "technical_question": 0.8026315789473685
+    },
+    "reject_h0_at_0_05": false
+  },
+  "interpretation": "Descriptive checks of the synthetic generator and hand-written phrases. A significant result shows a property of this synthetic dataset (for example, a template that always contains a number), not of real customer messages."
+}

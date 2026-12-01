@@ -1,0 +1,25 @@
+{
+  "source": "synthetic_training_v2",
+  "total_rows": 294,
+  "valid_rows": 294,
+  "empty_text_or_label_rows": 0,
+  "duplicate_text_rows": 0,
+  "conflicting_label_texts": 0,
+  "class_counts": {
+    "delivery_request": 74,
+    "price_request": 72,
+    "service_request": 72,
+    "technical_question": 76
+  },
+  "char_length": {
+    "min": 33,
+    "median": 65.0,
+    "max": 94
+  },
+  "word_length": {
+    "min": 4,
+    "median": 8.0,
+    "max": 11
+  },
+  "limitations": "Synthetic data only. EDA does not establish real customer distribution."
+}

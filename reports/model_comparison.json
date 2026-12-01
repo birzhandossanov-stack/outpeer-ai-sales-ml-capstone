@@ -1,0 +1,71 @@
+{
+  "dataset": "synthetic_demo",
+  "evaluation": "internal_development_split_only",
+  "not_real_world_validation": true,
+  "not_frozen_final_test": true,
+  "random_state": 42,
+  "cv": "3-fold StratifiedKFold within training partition only",
+  "train_count": 220,
+  "dev_count": 74,
+  "class_counts": {
+    "technical_question": 76,
+    "delivery_request": 74,
+    "price_request": 72,
+    "service_request": 72
+  },
+  "models": {
+    "capstone_reference_word_lr": {
+      "cv_macro_f1": 0.9681948576685419,
+      "dev_macro_f1": 0.8915341812400636,
+      "best_params": {
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "classifier__C": 1.0
+      },
+      "tuning": "fixed recorded Capstone baseline; no search"
+    },
+    "word_tfidf_logreg": {
+      "cv_macro_f1": 0.9728244872981714,
+      "dev_macro_f1": 0.8784373799853676,
+      "best_params": {
+        "classifier__C": 0.1,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      }
+    },
+    "word_tfidf_linear_svc": {
+      "cv_macro_f1": 0.9728244872981714,
+      "dev_macro_f1": 0.8912578928058805,
+      "best_params": {
+        "classifier__C": 0.1,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ]
+      }
+    },
+    "char_wb_tfidf_logreg": {
+      "cv_macro_f1": 0.9681566027522382,
+      "dev_macro_f1": 0.9192339192339193,
+      "best_params": {
+        "classifier__C": 1.0,
+        "tfidf__ngram_range": [
+          2,
+          5
+        ]
+      }
+    }
+  },
+  "selected_by_training_cv": "word_tfidf_logreg",
+  "selection_rule": "Highest mean CV Macro-F1 within the training partition; development split is descriptive only.",
+  "tied_at_best_cv": [
+    "word_tfidf_logreg",
+    "word_tfidf_linear_svc"
+  ],
+  "tie_break": "No statistical winner: the listed models share the best CV Macro-F1; the first one in definition order is reported.",
+  "interpretation": "Exploratory development comparison and hyperparameter search only. The saved Capstone classifier and frozen final metrics remain unchanged."
+}
